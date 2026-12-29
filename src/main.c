@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <glad.h>
+#include <glfw3.h>
 
 int main()
 {

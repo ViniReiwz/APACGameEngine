@@ -1,16 +1,22 @@
 cmake_minimum_required(VERSION 3.16)
-
 project(APACGameEngine LANGUAGES C)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(glfw3 3.5 REQUIRED CONFIG)
+find_package(OpenGL REQUIRED)
 
 add_executable(APACGameEngine
     src/main.c
+    glad/src/glad.c
 )
 
-target_link_libraries(APACGameEngine PRIVATE glfw)
+target_include_directories(APACGameEngine PRIVATE glad/include)
+
+target_link_libraries(APACGameEngine PRIVATE
+    glfw
+    OpenGL::GL
+    ${CMAKE_DL_LIBS}
+)
