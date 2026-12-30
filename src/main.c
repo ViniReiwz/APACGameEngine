@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+#include "main.h"
 
 void framebuffer_size_cb(GLFWwindow* window, int width, int height)
 {
