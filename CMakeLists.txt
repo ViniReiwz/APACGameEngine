@@ -11,6 +11,7 @@ find_package(OpenGL REQUIRED)
 add_executable(APACGameEngine
     src/main.c
     src/glad.c
+    src/input.c
 )
 
 target_include_directories(APACGameEngine PRIVATE include)
