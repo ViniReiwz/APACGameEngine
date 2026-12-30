@@ -43,6 +43,7 @@ int main()
         // Checar eventos e trocar buffer
         glfwSwapBuffers(window);
         glfwPollEvents();
+
     }
     
     glfwTerminate();
