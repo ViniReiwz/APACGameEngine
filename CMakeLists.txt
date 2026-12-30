@@ -10,10 +10,10 @@ find_package(OpenGL REQUIRED)
 
 add_executable(APACGameEngine
     src/main.c
-    glad/src/glad.c
+    src/glad.c
 )
 
-target_include_directories(APACGameEngine PRIVATE glad/include)
+target_include_directories(APACGameEngine PRIVATE include)
 
 target_link_libraries(APACGameEngine PRIVATE
     glfw
