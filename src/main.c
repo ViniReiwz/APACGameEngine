@@ -1,4 +1,4 @@
-#include "main.h"
+#include "apacge_main.h"
 
 void framebuffer_size_cb(GLFWwindow* window, int width, int height)
 {
@@ -34,6 +34,13 @@ int main()
 
     while(!glfwWindowShouldClose(window))
     {
+        // Processa os inputs
+        processInput(window);
+
+        // Lógica de renderização
+        // ...
+
+        // Checar eventos e trocar buffer
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
