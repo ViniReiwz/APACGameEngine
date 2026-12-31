@@ -38,7 +38,24 @@ int main()
         processInput(window);
 
         // Lógica de renderização
-        // ...
+        // Renderizando triângulo na tela
+
+        // Definindo os vértices do triângul (coordenadas normalizadas entre -1 e 1 [NDC], x,y,z, respectivamente)
+        float vertices[] = {
+            -0.5f, -0.5f, 0.0f,
+            0.5f, -0.5f, 0.0f,
+            0.0f, 0.5f, 0.0f
+        };
+
+        // Gerando o VBO para enviar e armazenar os vértices na GPU
+        unsigned int VBO;   // Criando o buffer
+        glGenBuffers(1, &VBO);
+
+        // Especificandoo tipo de buffer (já que o openGL possui  vários tipos de buffer).  
+        glBindBuffer(GL_ARRAY_BUFFER, VBO); // Apenas um VBO pode estar atrelado a cada tipo de buffer simultâneamente
+
+        // Armazena os dados no buffer na memŕoia da GPU, referenciando-o pelo tipo, e pelo modo dde uso (no caso, GL_STATIC_DRAW)
+        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
         // Checar eventos e trocar buffer
         glfwSwapBuffers(window);
