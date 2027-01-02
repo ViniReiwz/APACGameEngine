@@ -49,7 +49,7 @@ int main()
         };
 
         // Gerando o VBO para enviar e armazenar os vértices na GPU
-        unsigned int VBO;   // Criando o buffer
+        unsigned int VBO = 0;   // Criando o buffer
         glGenBuffers(1, &VBO);
 
         // Especificandoo tipo de buffer (já que o openGL possui  vários tipos de buffer).  
@@ -63,7 +63,7 @@ int main()
             const char* vrtxShaderSource = getShadersFromFile("./assets/shaders/basic.vert"); // Source do vertex shader
 
             // Análogamente ao VBO, cria um shader do tipo especificado (neste caso, um shader de vertex) e atribui o id à variavel vertexShader
-            unsigned int vertexShader;
+            unsigned int vertexShader = 0;;
             vertexShader = glCreateShader(GL_VERTEX_SHADER);
             
             // Muda o código fonte a ser compilado do Shader Object referenciado
@@ -89,7 +89,7 @@ int main()
             // Realiza o processo análogo mas com o Fragment Shader
             const char* fragShaderSrc = getShadersFromFile("./assets/shaders/basic.frag");
 
-            unsigned int fragShader;
+            unsigned int fragShader = 0;
             fragShader = glCreateShader(GL_FRAGMENT_SHADER);
             glShaderSource(fragShader, 1, &fragShaderSrc, NULL);
             glCompileShader(fragShader);
@@ -103,7 +103,20 @@ int main()
             }
 
         // ===========================================================================================
+        // Shader Program ============================================================================
 
+            unsigned int shaderProg = 0;
+            shaderProg = glCreateProgram();
+            glAttachShader(shaderProg, vertexShader);
+            glAttachShader(shaderProg, fragShader);
+            glLinkProgram(shaderProg);
+
+            glDeleteShader(vertexShader);
+            glDeleteShader(fragShader);
+
+            glUseProgram(shaderProg);
+
+        // ===========================================================================================
 
         // Checar eventos e trocar buffer
         glfwSwapBuffers(window);
