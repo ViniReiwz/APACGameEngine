@@ -12,6 +12,7 @@ add_executable(APACGameEngine
     src/main.c
     src/glad.c
     src/input.c
+    src/aux.c
 )
 
 target_include_directories(APACGameEngine PRIVATE include)
